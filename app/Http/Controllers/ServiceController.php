@@ -71,6 +71,12 @@ class ServiceController extends Controller
         return response()->json($service);
     }
 
+    public function servicesWithBookings()
+    {
+        $services = Service::with(['bookings'])->get();
+        return response()->json($services);
+    }
+
     /**
      * Remove the specified resource from storage.
      */
